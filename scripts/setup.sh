@@ -62,17 +62,55 @@ sudo pacman -S --needed --noconfirm \
     zram-generator
 
 # ------------------------------------------------------------------------------
-# 2. System Services: Docker, Audio, Power & ZRAM
+# 2. System Services: Docker, Audio, Power, Networking & Performance Tuning
 # ------------------------------------------------------------------------------
 echo ""
 echo "==> [2/9] Configuring and enabling system services..."
 
-# Docker
+# Essential System Services
 sudo systemctl enable --now docker.service || true
 sudo usermod -aG docker "$USER" || true
-
-# Power profiles daemon
+sudo systemctl enable --now NetworkManager.service || true
+sudo systemctl enable --now bluetooth.service || true
+sudo systemctl enable --now systemd-timesyncd.service || true
 sudo systemctl enable --now power-profiles-daemon.service || true
+sudo systemctl enable --now fail2ban.service 2>/dev/null || true
+sudo systemctl enable --now irqbalance.service 2>/dev/null || true
+sudo systemctl enable --now sshd.service 2>/dev/null || true
+
+# User audio and standard dirs
+systemctl --user enable --now wireplumber.service 2>/dev/null || true
+systemctl --user enable --now xdg-user-dirs.service 2>/dev/null || true
+
+# Unleash Performance Tuning Script & Service
+if [ -f "$REPO_DIR/system/scripts/unleash.sh" ]; then
+    echo "    Deploying /usr/local/bin/unleash.sh..."
+    sudo cp "$REPO_DIR/system/scripts/unleash.sh" /usr/local/bin/unleash.sh
+    sudo chmod +x /usr/local/bin/unleash.sh
+fi
+
+if [ -f "$REPO_DIR/system/systemd-system/unleash-performance.service" ]; then
+    echo "    Installing and enabling unleash-performance.service..."
+    sudo cp "$REPO_DIR/system/systemd-system/unleash-performance.service" /etc/systemd/system/
+    sudo systemctl daemon-reload
+    sudo systemctl enable --now unleash-performance.service || true
+fi
+
+# Build and deploy Energy Tracker binary & user service
+if [ -d "$REPO_DIR/energy-tracker" ]; then
+    echo "    Building Energy Tracker from source..."
+    mkdir -p "$HOME/energy-tracker"
+    cp -r "$REPO_DIR/energy-tracker/"* "$HOME/energy-tracker/"
+    (cd "$HOME/energy-tracker" && cargo build --release)
+fi
+
+if [ -f "$REPO_DIR/system/systemd-user/energy-tracker.service" ]; then
+    echo "    Deploying energy-tracker user service..."
+    mkdir -p "$HOME/.config/systemd/user"
+    cp "$REPO_DIR/system/systemd-user/energy-tracker.service" "$HOME/.config/systemd/user/"
+    systemctl --user daemon-reload 2>/dev/null || true
+    systemctl --user enable --now energy-tracker.service 2>/dev/null || true
+fi
 
 # ZRAM Compressed Swap configuration
 if [ -f "$REPO_DIR/system/zram-generator.conf" ]; then
@@ -148,6 +186,12 @@ fi
 # Set Foot as default terminal via XDG MIME & xdg-settings
 xdg-mime default foot.desktop x-scheme-handler/terminal 2>/dev/null || true
 xdg-settings set default-web-browser helium.desktop 2>/dev/null || true
+
+# Deploy .bash_profile (TTY1 auto-login into Hyprland and keyring unlock)
+if [ -f "$REPO_DIR/.bash_profile" ]; then
+    echo "    Deploying ~/.bash_profile for TTY1 Hyprland auto-start..."
+    cp "$REPO_DIR/.bash_profile" "$HOME/.bash_profile"
+fi
 
 # ------------------------------------------------------------------------------
 # 8. Apply & Override Application Configs from Repo
