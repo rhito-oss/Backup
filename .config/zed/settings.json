@@ -1,0 +1,186 @@
+{
+  "gutter": {
+      "runnables": false
+ },
+ "experimental.theme_overrides": {
+     "background": {
+       "background": "#000000"
+     },
+     "panel.background": {
+       "background": "#000000"
+     },
+     "terminal.background": {
+       "background": "#000000"
+     }
+   },
+   "diagnostics": {
+    "inline": {
+      "enabled": true,
+    }
+  },
+  "diagnostics_max_severity": "off",
+  "git_gutter": "hide",
+  "tabs": {
+      "enabled": false
+    },
+    "show_breadcrumbs": false,
+  "agent_servers": {
+    "antigravity-acp": {
+      "default_config_options": {
+        "model": "gemini-3.1-pro-low",
+        "mode": "yolo"
+      },
+      "type": "registry"
+    }
+  },
+  "agent": {
+    "favorite_models": [],
+    "model_parameters": [],
+    "sandbox_permissions": {
+      "allow_unsandboxed": true
+    }
+  },
+  "cli_default_open_behavior": "new_window",
+  "diff_view_style": "split",
+  "collaboration_panel": {
+    "button": false
+  },
+  "status_bar": {
+    "cursor_position_button": false,
+    "experimental.show": true
+  },
+  "global_lsp_settings": {
+    "button": false
+  },
+  "disable_ai": true,
+  "diagnostics_max_severity": "error",
+  "vim_mode": false,
+  "vim": {
+    "toggle_relative_line_numbers": true,
+    "default_mode": "normal",
+    "use_system_clipboard": true,
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": false
+    }
+  },
+  "lsp": {
+    "basedpyright": {
+      "settings": {
+        "basedpyright": {
+          "analysis": {
+            "diagnosticSeverityOverrides": {
+              "reportMissingModuleSource": "none"
+            }
+          }
+        },
+        "python": {
+          "analysis": {
+            "diagnosticSeverityOverrides": {
+              "reportMissingModuleSource": "none"
+            }
+          }
+        }
+      }
+    }
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "experimental.theme_overrides": {
+    "syntax": {
+      "comment": {
+        "font_style": "italic",
+      },
+      "comment.doc": {
+        "font_style": "italic",
+        "font_weight": 400
+      }
+    }
+  },
+
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "icon_theme": "Catppuccin Mocha",
+  "ui_font_size": 17,
+  "buffer_font_family": "JetBrainsMono Nerd Font Mono",
+  "buffer_font_weight": 500,
+  "buffer_font_features": {
+    "calt": true,
+    "liga": true,
+    "dlig": true,
+    "ss01": true,
+    "ss02": true,
+    "ss03": true,
+    "ss04": true,
+    "ss05": true,
+    "ss06": true,
+    "ss07": true,
+    "ss08": true
+  },
+  "ui_font_family": "JetBrainsMono Nerd Font",
+  "ui_font_weight": 700,
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Catppuccin Mocha"
+  },
+  "title_bar": {
+      "show_onboarding_banner": false,
+      "show_project_items": false,
+      "show_branch_name": false,
+      "show_user_menu": false,
+    },
+    "centered_layout": {
+    "right_padding": 0.15,
+    "left_padding": 0.15
+  },
+  "terminal": {
+    "button": false,
+    "flexible": true,
+    "dock": "bottom",
+    "shell": {
+      "program": "/usr/bin/nu"
+    },
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 13,
+    "line_height": "comfortable"
+  },
+  "tab_bar": {
+      "show": false,
+  },
+  "toolbar": {
+      "quick_actions": false,
+  },
+  "project_panel": {
+    "auto_fold_dirs": false,
+    "git_status": false,
+    "indent_guides": {
+      "show": "never"
+    },
+    "scrollbar": {
+      "show": "never"
+    }
+  },
+  "cursor_shape": "bar",
+  "cursor_blink": false,
+  "show_whitespaces": "none",
+  "tab_size": 2,
+  "autosave": {
+      "after_delay": {
+        "milliseconds": 1000,
+      },
+    },
+  "window_decorations": "server",
+  "scrollbar": {
+    "show": "auto",
+    "axes": {
+      "horizontal": true,
+      "vertical": false
+    }
+  }
+}
