@@ -14,37 +14,78 @@ echo "          🚀 Starting Complete System Provisioning                    "
 echo "======================================================================"
 
 # ------------------------------------------------------------------------------
-# 1. Base Development Tools & Dependencies via pacman
+# 1. Base Development Tools, Desktop Utilities, Audio, Hardware & Drivers
 # ------------------------------------------------------------------------------
 echo ""
-echo "==> [1/8] Installing base development tools, pacman packages & libraries..."
+echo "==> [1/9] Installing base packages, audio stack, hardware drivers & tools..."
 sudo pacman -S --needed --noconfirm \
     base-devel \
     git \
     curl \
     wget \
+    cmake \
+    uv \
+    hyperfine \
     fontconfig \
     docker \
+    docker-compose \
+    docker-buildx \
     btop \
     yazi \
     nushell \
     foot \
     rofi \
-    cliphist \
+    grim \
+    slurp \
     wl-clipboard \
+    cliphist \
+    wtype \
+    ydotool \
+    brightnessctl \
+    playerctl \
     hyprpaper \
-    xdg-utils
+    xdg-utils \
+    pipewire \
+    pipewire-pulse \
+    pipewire-alsa \
+    pipewire-jack \
+    wireplumber \
+    intel-media-driver \
+    libva-intel-driver \
+    vulkan-intel \
+    sof-firmware \
+    linux-firmware \
+    intel-ucode \
+    power-profiles-daemon \
+    powertop \
+    cpupower \
+    zram-generator
 
-# Enable & start Docker service and add user to docker group
-echo "==> Configuring Docker daemon and user permissions..."
+# ------------------------------------------------------------------------------
+# 2. System Services: Docker, Audio, Power & ZRAM
+# ------------------------------------------------------------------------------
+echo ""
+echo "==> [2/9] Configuring and enabling system services..."
+
+# Docker
 sudo systemctl enable --now docker.service || true
 sudo usermod -aG docker "$USER" || true
 
+# Power profiles daemon
+sudo systemctl enable --now power-profiles-daemon.service || true
+
+# ZRAM Compressed Swap configuration
+if [ -f "$REPO_DIR/system/zram-generator.conf" ]; then
+    echo "    Deploying /etc/systemd/zram-generator.conf (zstd compression)..."
+    sudo cp "$REPO_DIR/system/zram-generator.conf" /etc/systemd/zram-generator.conf
+    sudo systemctl restart systemd-zram-setup@zram0.service 2>/dev/null || true
+fi
+
 # ------------------------------------------------------------------------------
-# 2. Rust / Cargo Toolchain via rustup
+# 3. Rust / Cargo Toolchain via rustup
 # ------------------------------------------------------------------------------
 echo ""
-echo "==> [2/8] Setting up Rust and Cargo toolchain..."
+echo "==> [3/9] Setting up Rust and Cargo toolchain..."
 if ! command -v rustup &>/dev/null; then
     sudo pacman -S --needed --noconfirm rustup
 fi
@@ -52,10 +93,10 @@ rustup default stable
 rustup target add x86_64-unknown-linux-musl || true
 
 # ------------------------------------------------------------------------------
-# 3. AUR Helper (yay) Check & Installation
+# 4. AUR Helper (yay) Check & Installation
 # ------------------------------------------------------------------------------
 echo ""
-echo "==> [3/8] Ensuring AUR helper (yay) is installed..."
+echo "==> [4/9] Ensuring AUR helper (yay) is installed..."
 if ! command -v yay &>/dev/null; then
     echo "    Installing yay..."
     TEMP_YAY="$(mktemp -d)"
@@ -65,10 +106,10 @@ if ! command -v yay &>/dev/null; then
 fi
 
 # ------------------------------------------------------------------------------
-# 4. Install AUR Packages: Zed, Helium, Quickshell, Antigravity Suite
+# 5. Install AUR Packages: Zed, Helium, Quickshell, Antigravity Suite
 # ------------------------------------------------------------------------------
 echo ""
-echo "==> [4/8] Installing AUR applications..."
+echo "==> [5/9] Installing AUR applications..."
 yay -S --needed --noconfirm \
     ttf-jetbrains-mono-nerd \
     zed-bin \
@@ -79,19 +120,19 @@ yay -S --needed --noconfirm \
     antigravity-ide
 
 # ------------------------------------------------------------------------------
-# 5. JetBrains Mono Nerd Font with Ligatures Override
+# 6. JetBrains Mono Nerd Font with Ligatures Override
 # ------------------------------------------------------------------------------
 echo ""
-echo "==> [5/8] Setting JetBrains Mono with ligatures as system-wide default font..."
+echo "==> [6/9] Setting JetBrains Mono with ligatures as system-wide default font..."
 if [ -f "$REPO_DIR/scripts/set-default-font.sh" ]; then
     bash "$REPO_DIR/scripts/set-default-font.sh"
 fi
 
 # ------------------------------------------------------------------------------
-# 6. Set Foot as Default Terminal & Nushell as Default Shell
+# 7. Set Foot as Default Terminal & Nushell as Default Shell
 # ------------------------------------------------------------------------------
 echo ""
-echo "==> [6/8] Setting Nushell and Foot Terminal as system defaults..."
+echo "==> [7/9] Setting Nushell and Foot Terminal as system defaults..."
 
 # Ensure /usr/bin/nu is listed in /etc/shells
 if ! grep -q "^/usr/bin/nu$" /etc/shells; then
@@ -109,10 +150,10 @@ xdg-mime default foot.desktop x-scheme-handler/terminal 2>/dev/null || true
 xdg-settings set default-web-browser helium.desktop 2>/dev/null || true
 
 # ------------------------------------------------------------------------------
-# 7. Apply & Override Application Configs from Repo
+# 8. Apply & Override Application Configs from Repo
 # ------------------------------------------------------------------------------
 echo ""
-echo "==> [7/8] Applying all application configurations from Backup repo..."
+echo "==> [8/9] Applying all application configurations from Backup repo..."
 
 # Target dirs to cleanly overwrite
 CONFIG_APPS=("foot" "nushell" "yazi" "btop" "quickshell" "zed" "hypr" "fontconfig" "rofi")
@@ -158,10 +199,10 @@ if [ -d "$REPO_DIR/scripts" ]; then
 fi
 
 # ------------------------------------------------------------------------------
-# 8. Wallpaper & Startup Setup
+# 9. Wallpaper & Startup Setup
 # ------------------------------------------------------------------------------
 echo ""
-echo "==> [8/8] Verifying wallpaper and Hyprland autostart configuration..."
+echo "==> [9/9] Verifying wallpaper and Hyprland autostart configuration..."
 WALLPAPER_FILE="$HOME/.config/hypr/wallpapers/minimalist-black-hole.png"
 if [ -f "$WALLPAPER_FILE" ]; then
     echo "    Wallpaper found: $WALLPAPER_FILE"
@@ -174,10 +215,14 @@ echo "          🎉 Setup Complete!                                           "
 echo "======================================================================"
 echo "Installed and configured:"
 echo "  • System-wide font: JetBrains Mono Nerd Font with ligatures"
-echo "  • Docker: Installed, enabled, user added to 'docker' group"
-echo "  • Rust & Cargo: Toolchain initialized (stable + musl target)"
-echo "  • Applications: Zed, Helium Browser, Antigravity, Antigravity IDE, agy CLI, btop, yazi, quickshell"
-echo "  • Terminals & Shell: Foot set as default terminal, Nushell set as default shell"
+echo "  • Docker: daemon, compose, buildx enabled; user added to 'docker' group"
+echo "  • Audio: PipeWire, PipeWire-Pulse, PipeWire-ALSA, PipeWire-JACK, WirePlumber"
+echo "  • Graphics & Hardware: Intel Media Driver, VA-API, Vulkan Intel, Intel Microcode, SOF/Linux Firmware"
+echo "  • Power & Memory: power-profiles-daemon (enabled), powertop, cpupower, zram-generator (zstd)"
+echo "  • Wayland Utilities: grim, slurp, wl-clipboard, cliphist, wtype, ydotool, brightnessctl, playerctl"
+echo "  • Tools: cmake, uv, hyperfine, yay, rustup/cargo (stable + musl)"
+echo "  • Applications: Zed, Helium, Antigravity Suite, btop, yazi, quickshell, rofi"
+echo "  • Terminals & Shell: Foot default terminal, Nushell default shell"
 echo "  • Wallpaper: minimalist-black-hole.png managed by hyprpaper & hyprland.lua"
 echo "  • All configs preserved and cleanly deployed to ~/.config"
 echo "======================================================================"
