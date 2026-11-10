@@ -125,6 +125,12 @@ if [ -f "$REPO_DIR/scripts/setup-lid-awake.sh" ]; then
     bash "$REPO_DIR/scripts/setup-lid-awake.sh"
 fi
 
+# Laptop Audio Clarity & Volume Boost DSP Setup
+if [ -f "$REPO_DIR/scripts/setup-loud-audio.sh" ]; then
+    echo "    Configuring laptop audio clarity & volume boost DSP..."
+    bash "$REPO_DIR/scripts/setup-loud-audio.sh"
+fi
+
 # ------------------------------------------------------------------------------
 # 3. Rust / Cargo Toolchain via rustup
 # ------------------------------------------------------------------------------
@@ -206,7 +212,7 @@ echo ""
 echo "==> [8/9] Applying all application configurations from Backup repo..."
 
 # Target dirs to cleanly overwrite
-CONFIG_APPS=("foot" "nushell" "yazi" "btop" "quickshell" "zed" "hypr" "fontconfig" "rofi")
+CONFIG_APPS=("foot" "nushell" "yazi" "btop" "quickshell" "zed" "hypr" "fontconfig" "rofi" "pipewire")
 
 for app in "${CONFIG_APPS[@]}"; do
     if [ -d "$REPO_DIR/.config/$app" ]; then

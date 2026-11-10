@@ -18,7 +18,7 @@ Personal configurations, system scripts, and automated provisioning for fresh Ar
 | **Default MIME Apps** | `.config/mimeapps.list` | System file associations (Foot terminal, Helium, Antigravity) |
 | **Hyprland & Wallpaper**| `.config/hypr/` | `hyprland.lua`, `hyprpaper.conf`, `wallpapers/minimalist-black-hole.png` |
 | **Fontconfig** | `.config/fontconfig/fonts.conf` | System-wide JetBrains Mono override with OpenType ligatures |
-| **Scripts** | `scripts/` | `setup.sh` (complete provisioning), `setup-lid-awake.sh`, `set-default-font.sh`, `cliphist-rofi.sh`, `run.nu` |
+| **Scripts** | `scripts/` | `setup.sh` (complete provisioning), `setup-loud-audio.sh`, `setup-lid-awake.sh`, `set-default-font.sh`, `cliphist-rofi.sh`, `run.nu` |
 
 ---
 
