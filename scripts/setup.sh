@@ -29,6 +29,9 @@ sudo pacman -S --needed --noconfirm \
     yazi \
     nushell \
     foot \
+    rofi \
+    cliphist \
+    wl-clipboard \
     hyprpaper \
     xdg-utils
 
@@ -112,7 +115,7 @@ echo ""
 echo "==> [7/8] Applying all application configurations from Backup repo..."
 
 # Target dirs to cleanly overwrite
-CONFIG_APPS=("foot" "nushell" "yazi" "btop" "quickshell" "zed" "hypr" "fontconfig")
+CONFIG_APPS=("foot" "nushell" "yazi" "btop" "quickshell" "zed" "hypr" "fontconfig" "rofi")
 
 for app in "${CONFIG_APPS[@]}"; do
     if [ -d "$REPO_DIR/.config/$app" ]; then
@@ -147,6 +150,10 @@ if [ -d "$REPO_DIR/scripts" ]; then
     if [ -f "$REPO_DIR/scripts/run.nu" ]; then
         cp "$REPO_DIR/scripts/run.nu" "$HOME/.local/bin/zuppy-run.nu"
         chmod +x "$HOME/.local/bin/zuppy-run.nu"
+    fi
+    if [ -f "$REPO_DIR/scripts/cliphist-rofi.sh" ]; then
+        cp "$REPO_DIR/scripts/cliphist-rofi.sh" "$HOME/.local/bin/cliphist-rofi.sh"
+        chmod +x "$HOME/.local/bin/cliphist-rofi.sh"
     fi
 fi
 

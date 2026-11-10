@@ -11,6 +11,7 @@ Personal configurations, system scripts, and automated provisioning for fresh Ar
 | **Cargo** | `.cargo/env.nu` | Environment path integration for Nushell |
 | **Yazi** | `.config/yazi/` | `yazi.toml`, Catppuccin Mocha theme & TMTheme |
 | **Btop** | `.config/btop/` | `btop.conf`, `catppuccin_mocha.theme` |
+| **Rofi** | `.config/rofi/` | `config.rasi` (launcher) & `clipboard.rasi` (clipboard menu) |
 | **Quickshell** | `.config/quickshell/shell.qml` | Desktop bar & widgets |
 | **Zed Editor** | `.config/zed/` | `settings.json` (fonts, ligatures, terminal, lsp) & `keymap.json` |
 | **Helium Browser** | `.config/helium-browser-flags.conf` | `--password-store=basic` flag for clean keyring management |

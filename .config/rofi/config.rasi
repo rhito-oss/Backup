@@ -1,0 +1,151 @@
+configuration {
+    modi: "drun";
+    show-icons: true;
+    display-drun: "APPS";
+    drun-display-format: "{name}";
+}
+
+* {
+    bg: #181825;          /* Catppuccin Mantle (deep dark) */
+    surface: #313244;     /* Catppuccin Surface0 */
+    surface1: #45475a;    /* Catppuccin Surface1 */
+    text: #cba6f7;        /* Catppuccin Mauve for primary text */
+    subtext: #a6adc8;     /* Catppuccin Subtext0 */
+    mauve: #cba6f7;       /* Catppuccin Mauve accent */
+    overlay: #585b70;     /* Catppuccin Overlay0 */
+    transparent: rgba(0, 0, 0, 0);
+
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+window {
+    width: 650px;
+    height: 480px;
+    border: 1px;
+    border-color: @surface;
+    border-radius: 0px;
+    background-color: @bg;
+    padding: 24px;
+}
+
+mainbox {
+    background-color: @transparent;
+    children: [ inputbar, listview ];
+    spacing: 20px;
+}
+
+inputbar {
+    background-color: @surface;
+    border-radius: 0px;
+    padding: 10px 14px;
+    children: [ prompt, entry ];
+    spacing: 12px;
+}
+
+prompt {
+    background-color: @mauve;
+    text-color: @bg;
+    padding: 3px 8px;
+    border-radius: 0px;
+    font: "JetBrainsMono Nerd Font Bold 10";
+}
+
+entry {
+    background-color: @transparent;
+    text-color: @text;
+    placeholder: "Type to search...";
+    placeholder-color: @overlay;
+    vertical-align: 0.5;
+}
+
+listview {
+    background-color: @transparent;
+    columns: 4;
+    lines: 3;
+    cycle: false;
+    dynamic: true;
+    layout: vertical;
+    flow: horizontal;
+    spacing: 16px;
+    border: 0px;
+    scrollbar: false;
+}
+
+scrollbar {
+    width: 4px;
+    border: 0px;
+    handle-width: 4px;
+    handle-color: @mauve;
+    background-color: @surface;
+    border-radius: 2px;
+}
+
+element {
+    background-color: @transparent;
+    text-color: @subtext;
+    orientation: vertical;
+    border-radius: 0px;
+    padding: 16px 10px;
+    spacing: 10px;
+    cursor: pointer;
+}
+
+element normal.normal {
+    background-color: @transparent;
+    text-color: @subtext;
+}
+
+element normal.urgent {
+    background-color: @transparent;
+    text-color: #f38ba8;
+}
+
+element normal.active {
+    background-color: @transparent;
+    text-color: @mauve;
+}
+
+element selected.normal {
+    background-color: @surface;
+    text-color: @mauve;
+}
+
+element selected.urgent {
+    background-color: @surface;
+    text-color: #f38ba8;
+}
+
+element selected.active {
+    background-color: @surface;
+    text-color: @mauve;
+}
+
+element alternate.normal {
+    background-color: @transparent;
+    text-color: @subtext;
+}
+
+element alternate.urgent {
+    background-color: @transparent;
+    text-color: #f38ba8;
+}
+
+element alternate.active {
+    background-color: @transparent;
+    text-color: @mauve;
+}
+
+element-icon {
+    size: 48px;
+    horizontal-align: 0.5;
+    background-color: @transparent;
+    cursor: inherit;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    background-color: @transparent;
+    text-color: inherit;
+    cursor: inherit;
+}
