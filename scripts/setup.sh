@@ -123,6 +123,17 @@ for app in "${CONFIG_APPS[@]}"; do
     fi
 done
 
+# Individual configuration files in ~/.config
+if [ -f "$REPO_DIR/.config/helium-browser-flags.conf" ]; then
+    echo "    Deploying ~/.config/helium-browser-flags.conf..."
+    cp "$REPO_DIR/.config/helium-browser-flags.conf" "$HOME/.config/"
+fi
+
+if [ -f "$REPO_DIR/.config/mimeapps.list" ]; then
+    echo "    Deploying ~/.config/mimeapps.list..."
+    cp "$REPO_DIR/.config/mimeapps.list" "$HOME/.config/"
+fi
+
 # Cargo env.nu
 if [ -d "$REPO_DIR/.cargo" ]; then
     echo "    Deploying ~/.cargo/env.nu..."

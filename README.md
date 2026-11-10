@@ -13,6 +13,8 @@ Personal configurations, system scripts, and automated provisioning for fresh Ar
 | **Btop** | `.config/btop/` | `btop.conf`, `catppuccin_mocha.theme` |
 | **Quickshell** | `.config/quickshell/shell.qml` | Desktop bar & widgets |
 | **Zed Editor** | `.config/zed/` | `settings.json` (fonts, ligatures, terminal, lsp) & `keymap.json` |
+| **Helium Browser** | `.config/helium-browser-flags.conf` | `--password-store=basic` flag for clean keyring management |
+| **Default MIME Apps** | `.config/mimeapps.list` | System file associations (Foot terminal, Helium, Antigravity) |
 | **Hyprland & Wallpaper**| `.config/hypr/` | `hyprland.lua`, `hyprpaper.conf`, `wallpapers/minimalist-black-hole.png` |
 | **Fontconfig** | `.config/fontconfig/fonts.conf` | System-wide JetBrains Mono override with OpenType ligatures |
 | **Scripts** | `scripts/` | `setup.sh` (complete provisioning), `set-default-font.sh`, `run.nu` |
