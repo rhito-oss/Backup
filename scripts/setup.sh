@@ -119,6 +119,12 @@ if [ -f "$REPO_DIR/system/zram-generator.conf" ]; then
     sudo systemctl restart systemd-zram-setup@zram0.service 2>/dev/null || true
 fi
 
+# Laptop Lid Awake & Backlight Behavior
+if [ -f "$REPO_DIR/scripts/setup-lid-awake.sh" ]; then
+    echo "    Configuring laptop lid awake & backlight..."
+    bash "$REPO_DIR/scripts/setup-lid-awake.sh"
+fi
+
 # ------------------------------------------------------------------------------
 # 3. Rust / Cargo Toolchain via rustup
 # ------------------------------------------------------------------------------
