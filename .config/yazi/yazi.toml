@@ -1,0 +1,5 @@
+# Yazi configuration
+[opener]
+edit = [
+    { run = 'nvim "$@"', block = true, for = "unix" },
+]
