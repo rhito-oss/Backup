@@ -1,0 +1,20 @@
+[Unit]
+Description=SparkBox boot reconciliation (idempotent self-heal after power loss)
+Documentation=https://tomsparkbox.com/docs
+Wants=docker.service network-online.target remote-fs.target
+After=docker.service network-online.target remote-fs.target
+ConditionPathExists=/opt/sparkbox/sparkbox
+ConditionPathExists=/opt/sparkbox/.env
+
+[Service]
+Type=oneshot
+RemainAfterExit=no
+TimeoutStartSec=3600
+WorkingDirectory=/opt/sparkbox
+ExecStart=/opt/sparkbox/sparkbox up
+SuccessExitStatus=0 2
+Nice=10
+IOSchedulingClass=best-effort
+
+[Install]
+WantedBy=multi-user.target

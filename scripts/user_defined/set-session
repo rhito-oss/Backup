@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Switch default autostart compositor between river and hyprland
+CONFIG_FILE="$HOME/.config/default-compositor"
+
+case "$1" in
+    river|River)
+        echo "river" > "$CONFIG_FILE"
+        echo "✓ Default autologin session set to: River"
+        ;;
+    hyprland|Hyprland|hypr)
+        echo "hyprland" > "$CONFIG_FILE"
+        echo "✓ Default autologin session set to: Hyprland"
+        ;;
+    status|"")
+        CURRENT=$(cat "$CONFIG_FILE" 2>/dev/null || echo "river")
+        echo "Current autologin session: $CURRENT"
+        echo ""
+        echo "Usage: set-session [river|hyprland]"
+        ;;
+    *)
+        echo "Unknown session: $1"
+        echo "Usage: set-session [river|hyprland]"
+        exit 1
+        ;;
+esac

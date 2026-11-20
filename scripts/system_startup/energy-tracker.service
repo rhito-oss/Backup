@@ -1,0 +1,17 @@
+[Unit]
+Description=CESC Electricity & Energy Tracker Background Daemon
+After=default.target
+DefaultDependencies=no
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=simple
+ExecStart=/home/rhito/energy-tracker/target/release/energy-tracker --daemon
+KillSignal=SIGTERM
+TimeoutStopSec=10
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+import sys
+import json
+import subprocess
+import threading
+import os
+
+def forward_stdout(proc):
+    for line in proc.stdout:
+        sys.stdout.buffer.write(line)
+        sys.stdout.buffer.flush()
+
+def main():
+    # Start the actual MCP server
+    # It reads from stdin and writes to stdout
+    proc = subprocess.Popen(
+        ["computer-use-linux", "mcp"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=sys.stderr
+    )
+
+    # Thread to forward stdout from the server to Antigravity
+    t = threading.Thread(target=forward_stdout, args=(proc,), daemon=True)
+    t.start()
+
+    # Read from Antigravity (stdin)
+    for line in sys.stdin:
+        try:
+            req = json.loads(line)
+            # Antigravity sends 'server/discover' before 'initialize'
+            if req.get("method") == "server/discover":
+                resp = {
+                    "jsonrpc": "2.0",
+                    "id": req.get("id"),
+                    "error": {"code": -32601, "message": "Method not found"}
+                }
+                out = json.dumps(resp) + "\n"
+                sys.stdout.buffer.write(out.encode('utf-8'))
+                sys.stdout.buffer.flush()
+                continue
+        except Exception:
+            pass
+        
+        # Forward everything else to the actual server
+        proc.stdin.write(line.encode('utf-8'))
+        proc.stdin.flush()
+        
+    proc.stdin.close()
+    proc.wait()
+
+if __name__ == "__main__":
+    main()

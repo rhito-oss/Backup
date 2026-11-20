@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Launch River Quickshell status bar
+killall quickshell 2>/dev/null
+exec quickshell -p "$HOME/.config/quickshell/river/shell.qml" "$@"
