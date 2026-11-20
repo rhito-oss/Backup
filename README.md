@@ -45,3 +45,7 @@ cd Backup
    - Sets **Helium** as default browser.
 8. **Preserves & Overrides Configurations**: Copies all dotfiles cleanly from the repository to `~/.config/` so only your exact configurations are active.
 9. **Wallpaper at Startup**: Configures `hyprpaper.conf` and `hyprland.lua` to load `minimalist-black-hole.png` on launch.
+
+
+## Antigravity Backup
+See [antigravity_backup/](antigravity_backup/) for full Antigravity CLI and IDE restore instructions.
